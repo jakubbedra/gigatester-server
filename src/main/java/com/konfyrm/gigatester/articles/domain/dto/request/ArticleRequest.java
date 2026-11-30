@@ -12,6 +12,8 @@ import java.util.UUID;
 public class ArticleRequest {
     private String name;
     private String content;
+    /** Null means HTML. */
+    private com.konfyrm.gigatester.articles.domain.entity.ArticleFormat format;
     private boolean published;
     private UUID relatedTestId;
 }

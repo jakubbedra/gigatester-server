@@ -34,6 +34,12 @@ public class Subject {
     @Column(columnDefinition = "text")
     private String description;
 
+    /** JSON of the subject page's custom sections and folders; null means the default per-type sections. */
+    @Lob
+    @JdbcTypeCode(org.hibernate.type.SqlTypes.LONGVARCHAR)
+    @Column(columnDefinition = "text")
+    private String layout;
+
     @Column(columnDefinition = "float8 default 0")
     private double difficulty;
 

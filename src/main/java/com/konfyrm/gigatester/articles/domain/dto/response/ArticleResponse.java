@@ -14,6 +14,7 @@ public class ArticleResponse {
     private UUID id;
     private String name;
     private String content;
+    private com.konfyrm.gigatester.articles.domain.entity.ArticleFormat format;
     private boolean published;
     private UUID relatedTestId;
     private String relatedTestName;

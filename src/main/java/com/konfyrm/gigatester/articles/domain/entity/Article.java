@@ -24,11 +24,15 @@ public class Article {
 
     private String name;
 
-    /** HTML from the rich-text editor. */
+    /** HTML from the rich-text editor, or Markdown text; see {@link #format}. */
     @Lob
     @JdbcTypeCode(org.hibernate.type.SqlTypes.LONGVARCHAR)
     @Column(columnDefinition = "text")
     private String content;
+
+    /** Null on articles written before Markdown existed, which are HTML. */
+    @Enumerated(EnumType.STRING)
+    private ArticleFormat format;
 
     /** Drafts are visible to staff only. */
     @Builder.Default

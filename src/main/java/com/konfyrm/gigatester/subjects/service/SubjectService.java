@@ -42,6 +42,9 @@ public class SubjectService {
         existing.setName(subject.getName());
         existing.setDescription(subject.getDescription());
         existing.setDifficulty(subject.getDifficulty());
+        if (subject.getLayout() != null) {
+            existing.setLayout(subject.getLayout().isBlank() ? null : subject.getLayout());
+        }
         existing.setTests(subject.getTests());
         existing.setCrosswords(subject.getCrosswords());
         existing.setGraphs(subject.getGraphs());

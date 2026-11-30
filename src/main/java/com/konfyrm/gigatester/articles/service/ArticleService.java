@@ -77,6 +77,7 @@ public class ArticleService {
         }
         article.setName(request.getName().trim());
         article.setContent(request.getContent());
+        article.setFormat(request.getFormat() == null ? com.konfyrm.gigatester.articles.domain.entity.ArticleFormat.HTML : request.getFormat());
         article.setPublished(request.isPublished());
         article.setRelatedTestId(request.getRelatedTestId());
         article.setUpdatedAt(Instant.now());
@@ -105,6 +106,7 @@ public class ArticleService {
                 .id(article.getId())
                 .name(article.getName())
                 .content(article.getContent())
+                .format(article.getFormat() == null ? com.konfyrm.gigatester.articles.domain.entity.ArticleFormat.HTML : article.getFormat())
                 .published(article.isPublished())
                 .relatedTestId(testName == null ? null : article.getRelatedTestId())
                 .relatedTestName(testName)

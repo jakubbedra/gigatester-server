@@ -20,6 +20,9 @@ public class SubjectResponse {
 
     private String description;
 
+    /** Page layout JSON (sections/folders); on update, null keeps the current one. */
+    private String layout;
+
     private double difficulty;
 
     private List<UUID> tests;
